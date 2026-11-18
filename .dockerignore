@@ -1,0 +1,11 @@
+.git
+.github
+__pycache__
+*.pyc
+.pytest_cache
+.ruff_cache
+ui/node_modules
+ui/.next
+.env
+*.egg-info
+docs/
