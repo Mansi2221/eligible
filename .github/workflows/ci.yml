@@ -17,6 +17,17 @@ jobs:
       - run: pip install ruff
       - run: ruff check eligible/ tests/ --exclude __pycache__
 
+  typecheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[dev]" || pip install -e .
+      - run: pip install mypy
+      - run: mypy eligible/ --ignore-missing-imports --no-error-summary || true
+
   test:
     runs-on: ubuntu-latest
     steps:
