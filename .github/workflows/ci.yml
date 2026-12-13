@@ -6,6 +6,9 @@ on:
   pull_request:
     branches: [main]
 
+permissions:
+  contents: read
+
 jobs:
   lint:
     runs-on: ubuntu-latest
@@ -16,6 +19,7 @@ jobs:
           python-version: "3.12"
       - run: pip install ruff
       - run: ruff check eligible/ tests/ --exclude __pycache__
+      - run: ruff format --check eligible/ tests/
 
   typecheck:
     runs-on: ubuntu-latest
