@@ -23,11 +23,17 @@ class FileAuditLog:
     def _load(self) -> None:
         if not os.path.exists(self.path):
             return
-        with open(self.path) as f:
-            for line in f:
+        with open(self.path, encoding="utf-8") as f:
+            for line_num, line in enumerate(f, 1):
                 line = line.strip()
-                if line:
+                if not line:
+                    continue
+                try:
                     self.chain._entries.append(AuditEntry(**json.loads(line)))
+                except (json.JSONDecodeError, TypeError) as exc:
+                    raise ValueError(
+                        f"Corrupt audit log at line {line_num}: {exc}"
+                    ) from exc
 
     def append(self, event_type: str, payload: dict) -> AuditEntry:
         entry = self.chain.append(event_type, payload)
