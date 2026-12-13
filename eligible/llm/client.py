@@ -63,6 +63,11 @@ class DeepSeekClient:
         reasoning (e.g. eligibility matching), reasoning tokens bill as output,
         so leaving it on for routine extraction is wasteful.
         """
+        if thinking and tier is not Tier.PRO:
+            raise ValueError(
+                "thinking=True requires Tier.PRO — reasoning tokens on the flash "
+                "tier are wasteful and may not be supported"
+            )
         extra_body = {"thinking": {"type": "enabled"}} if thinking else None
         resp = self._client.chat.completions.create(
             model=self._model_for(tier),
