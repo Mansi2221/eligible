@@ -27,6 +27,10 @@ class Settings(BaseSettings):
     pinecone_api_key: str = ""
     pinecone_index: str = "eligible-criteria"
 
+    # LLM resilience
+    llm_max_retries: int = 3
+    llm_timeout: float = 120.0  # seconds per request
+
     # Auth / audit
     jwt_secret: str = "dev-secret-change-me"
     jwt_algorithm: str = "HS256"
